@@ -273,7 +273,7 @@ create policy "settings_admin_write" on public.app_settings for all to authentic
   using (public.is_admin()) with check (public.is_admin());
 
 insert into public.app_settings (key, value) values
-  ('dev_name', 'GUDUTECH'),
+  ('dev_name', 'WorkAlert Team'),
   ('dev_title', 'Developer'),
   ('dev_about', ''),
   ('dev_photo_url', ''),
@@ -281,7 +281,14 @@ insert into public.app_settings (key, value) values
   ('support_phone', ''),
   ('support_whatsapp', ''),
   ('announcement', '')
-on conflict (key) do nothing;
+on conflict (key) do update
+  set value = excluded.value, updated_at = now()
+  where app_settings.key = 'dev_name' and upper(app_settings.value) = 'GUDUTECH';
+
+-- Replace the previous default name if this update script is run on an existing database.
+update public.app_settings
+set value = 'WorkAlert Team', updated_at = now()
+where key = 'dev_name' and upper(value) = 'GUDUTECH';
 
 -- ---------- 7) ADMIN POWERS ON EXISTING TABLES (admin can see/edit/delete everything) ----------
 drop policy if exists "profiles_admin_all" on public.profiles;
