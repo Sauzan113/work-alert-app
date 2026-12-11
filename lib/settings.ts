@@ -12,7 +12,7 @@ export type SiteSettings = {
 }
 
 const DEFAULTS: SiteSettings = {
-  dev_name: 'GUDUTECH',
+  dev_name: 'WorkAlert Team',
   dev_title: 'Developer',
   dev_about: '',
   dev_photo_url: '',
@@ -22,7 +22,7 @@ const DEFAULTS: SiteSettings = {
   announcement: '',
 }
 
-// Reads the site settings the admin edits (developer profile, support contacts, announcement).
+// Reads the site settings the admin edits (project information, support contacts, announcement).
 // Never throws: if the table is missing it returns the defaults.
 export async function getSiteSettings(): Promise<SiteSettings> {
   const result: SiteSettings = { ...DEFAULTS }
