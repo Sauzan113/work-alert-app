@@ -41,7 +41,7 @@
 - Profile page (read view) and full edit form in Settings.
 - Photo (JPG/PNG/WebP, max 2 MB), PDF resume (max 5 MB), headline, skills, languages, experience, education, desired hourly rate (KRW/USD), portfolio link, about, gender, location, company details.
 - Photo and resume upload work even if the profile row was missing (fixed).
-- Change email, change password, language, Developer (GUDUTECH), Help / FAQ.
+- Change email, change password, language, Help / FAQ.
 
 ## 8. Chat and calls
 - A chat room opens only when an application is Approved. If the application is later Rejected, the chat locks.
@@ -80,13 +80,13 @@ Next.js + React, Supabase (Auth, Postgres, Realtime, Storage), Tailwind, base-ui
 - Reports: users report a job; admin resolves, dismisses, closes or deletes.
 - Notifications: announcement to all users.
 - Support: reply to users' messages.
-- Settings: developer photo / name / about, support contacts, announcement banner.
+- Settings: site branding, support contacts, announcement banner.
 - Banned users cannot post jobs, apply or send messages and see a red notice.
 - Only admins can open it, and the database blocks everybody else (not only the screen).
 
-## 15. Help & support and Developer pages
+## 15. Help and support
 - /help: contact buttons, send a message to the admin, see replies, FAQ.
-- /developer: photo, name and about me (edited by the admin).
+- /developer: project information page with a photo, name and short introduction managed by an administrator.
 
 ## 16. Edit jobs
 - Owners can edit their jobs (Edit button in My Jobs). Admins can edit any job.
